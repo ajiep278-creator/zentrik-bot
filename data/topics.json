@@ -1,0 +1,49 @@
+{
+  "pilar": [
+    {
+      "nama": "Overthinking",
+      "topik": [
+        "Kenapa pikiran selalu ramai pas malam",
+        "Capek tapi nggak tau capek dari mana",
+        "Mikirin hal yang belum terjadi",
+        "Susah tidur padahal badan capek"
+      ]
+    },
+    {
+      "nama": "Kesepian",
+      "topik": [
+        "Ramai di sekitar tapi tetap merasa sendiri",
+        "Ketawa tapi di dalam kosong",
+        "Punya banyak teman tapi nggak ada yang ngerti",
+        "Rindu ngobrol tapi nggak tau sama siapa"
+      ]
+    },
+    {
+      "nama": "Relasi",
+      "topik": [
+        "Capek jadi orang yang selalu ngertiin",
+        "Hubungan yang pelan-pelan menjauh tanpa pamit",
+        "Takut merepotkan orang lain",
+        "Pura-pura baik-baik aja di depan orang"
+      ]
+    },
+    {
+      "nama": "Kehilangan",
+      "topik": [
+        "Kehilangan yang nggak punya nama",
+        "Rindu pada versi diri yang dulu",
+        "Teman yang berubah seiring waktu",
+        "Rumah yang nggak lagi terasa seperti rumah"
+      ]
+    },
+    {
+      "nama": "Pencarian Makna",
+      "topik": [
+        "Ngerasa jalan di tempat padahal udah berusaha",
+        "Nggak harus selalu produktif",
+        "Bingung mau jadi apa dan itu nggak apa-apa",
+        "Hari yang biasa aja juga berharga"
+      ]
+    }
+  ]
+}
