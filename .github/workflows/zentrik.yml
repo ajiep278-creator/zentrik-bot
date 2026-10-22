@@ -1,0 +1,52 @@
+name: Zentrik harian
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 12:00 WIB (GitHub memakai UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zentrik
+  cancel-in-progress: false
+
+jobs:
+  buat-carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Buat carousel dan kirim ke Telegram
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node jalan.mjs --telegram
+
+      - name: Simpan riwayat topik
+        run: |
+          git config user.name "zentrik-bot"
+          git config user.email "zentrik-bot@users.noreply.github.com"
+          git add data/riwayat.json
+          git diff --cached --quiet || (git commit -m "Update riwayat topik" && git push)
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: output-zentrik
+          path: output
+          retention-days: 7
