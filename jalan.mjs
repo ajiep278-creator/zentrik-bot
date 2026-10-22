@@ -1,7 +1,9 @@
 import fs from "fs";
 import { execFileSync } from "child_process";
 
-fs.rmSync("output", { recursive: true, force: true });
+const kirim = process.argv.includes("--telegram");
+
+fs.rmSync("output", { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
 fs.mkdirSync("output", { recursive: true });
 
 const langkah = [
@@ -46,3 +48,8 @@ fs.writeFileSync("output/caption.txt", caption);
 const slide = fs.readdirSync("output").filter((f) => /^slide-\d+\.png$/.test(f)).sort();
 console.log(`\nSelesai. ${slide.length} slide: ${slide.join(", ")}`);
 console.log("Caption: output/caption.txt");
+
+if (kirim) {
+  console.log("\nMengirim ke Telegram...");
+  jalankan("kirim-telegram.mjs");
+}
