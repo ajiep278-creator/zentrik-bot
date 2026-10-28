@@ -2,6 +2,7 @@ import fs from "fs";
 import { execFileSync } from "child_process";
 
 const kirim = process.argv.includes("--telegram");
+const posting = process.argv.includes("--post");
 
 fs.rmSync("output", { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
 fs.mkdirSync("output", { recursive: true });
@@ -52,4 +53,14 @@ console.log("Caption: output/caption.txt");
 if (kirim) {
   console.log("\nMengirim ke Telegram...");
   jalankan("kirim-telegram.mjs");
+}
+
+// posting dijalankan sekali saja (tanpa percobaan ulang) supaya tidak dobel
+if (posting) {
+  console.log("\nPosting ke Instagram...");
+  try {
+    execFileSync(process.execPath, ["posting-ig.mjs"], { stdio: "inherit" });
+  } catch (e) {
+    process.exit(1);
+  }
 }
