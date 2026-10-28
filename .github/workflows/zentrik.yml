@@ -28,14 +28,18 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
-      - name: Buat carousel dan kirim ke Telegram
+      - name: Buat carousel, kirim ke Telegram, posting ke Instagram bila AUTO_POST aktif
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node jalan.mjs --telegram
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        run: node jalan.mjs --telegram ${{ vars.AUTO_POST == 'true' && '--post' || '' }}
 
       - name: Simpan riwayat topik
         run: |
