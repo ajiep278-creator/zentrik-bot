@@ -24,6 +24,7 @@ GAYA TULIS:
 - Jangan pernah menyinggung atau meromantisasi menyakiti diri. Kalau topik terasa berat, cukup akui perasaannya.
 - Maksimal 18 kata per slide bertipe teks, dan pembuka slide poin maksimal 12 kata.
 - Jangan memberi instruksi atau saran langsung ("cukup bilang", "coba lakukan"). Cukup akui perasaannya dan temani.
+- Tanda bintang dua (**) hanya untuk slide isi. Judul cover dan caption TIDAK boleh memakai tanda bintang.
 - Hashtag bernuansa refleksi dan budaya anak muda, jangan memakai istilah klinis atau yang bernada menasihati (misalnya sehat, mental, healing).
 - kata_kunci_foto: 2-5 kata bahasa Inggris untuk foto close-up satu orang (dari belakang atau samping, wajah tidak harus terlihat) atau satu objek sederhana dengan latar bersih. Hindari tekstur abstrak, keramaian, dan banyak orang.
 - kata_kunci_visual (cover): 2-3 kata bahasa Inggris untuk SATU orang close-up atau tangan/objek tunggal yang jelas terpisah dari latarnya (contoh: "tired young man", "woman hands on face", "hands heart shape"). Jangan pemandangan, ruangan, jendela, atau banyak orang.
