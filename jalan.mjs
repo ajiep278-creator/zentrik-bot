@@ -39,6 +39,7 @@ try {
 
 // caption + kredit foto
 const c = JSON.parse(fs.readFileSync("data/carousel-hari-ini.json", "utf-8"));
+c.caption = c.caption.replace(/\*\*/g, "");
 const kredit = JSON.parse(fs.readFileSync("output/foto/kredit.json", "utf-8"));
 const nama = [...new Set(kredit.map((k) => k.fotografer))];
 const baris = `Foto: ${nama.join(", ")} / Unsplash`;
