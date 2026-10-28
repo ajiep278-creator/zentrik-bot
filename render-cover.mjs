@@ -14,7 +14,7 @@ fs.mkdirSync("output/html", { recursive: true });
 const grain = encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`
 );
-const judul = JSON.stringify(c.cover.judul).replace(/</g, "\\u003c");
+const judul = JSON.stringify(c.cover.judul.replace(/\*\*/g, "")).replace(/</g, "\\u003c");
 const NM = "../../node_modules/@fontsource";
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
